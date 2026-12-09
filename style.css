@@ -409,8 +409,15 @@ h1 {
   to   { opacity: 1; transform: none; }
 }
 .sheet-cover.none {
+  min-height: 300px;
   background:
-    radial-gradient(circle at 50% 40%, rgba(217, 119, 87, .18), transparent 60%);
+    radial-gradient(circle at 50% 55%, rgba(217, 119, 87, .20), transparent 55%);
+}
+.sheet-cover.none svg {
+  width: 96px;
+  height: 96px;
+  fill: var(--clay);
+  animation: pop .7s .1s var(--spring) backwards;
 }
 
 .sheet-name { padding: 20px 28px 26px; }

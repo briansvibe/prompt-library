@@ -129,6 +129,7 @@
     var cover = document.getElementById("sheetCover");
     cover.innerHTML = "";
     cover.classList.toggle("none", !p.cover);
+    if (!p.cover) cover.innerHTML = ICON_SPARK; // 没封面时放一颗大星星，不让左边空着
     if (p.cover) {
       var img = el("img");
       img.src = p.cover;
