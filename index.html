@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提示词库 · 小黄鸭 AI</title>
+  <link rel="stylesheet" href="fonts/serif/900.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景点缀：跟着鼠标走的暖光 + 几颗闪烁小星 -->
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <!-- 在抖音 / TikTok / Instagram 里打开时才会出现 -->
+  <div class="inapp" id="inapp" hidden>
+    <p>复制没反应？点右上角 <b>···</b> 选<b>「在浏览器打开」</b></p>
+    <button type="button" id="inappClose" aria-label="关闭提示">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <header class="top">
+    <img class="avatar" src="assets/avatar.webp" alt="小黄鸭 AI 头像" width="96" height="96">
+    <div class="top-text">
+      <p class="kicker"><span>小黄鸭 AI</span><i></i><em>Prompt Library</em></p>
+      <h1>复制下来，<span class="accent">丢给 AI<svg class="swoosh" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10 C 50 2, 120 2, 197 8"/></svg></span> 就能用</h1>
+      <p class="sub">视频里提到的提示词都放在这里，点「获取提示词」就能复制。</p>
+    </div>
+  </header>
+
+  <div class="section-head">
+    <span class="section-name">全部提示词</span>
+    <span class="section-line"></span>
+    <span class="section-count" id="count"></span>
+  </div>
+
+  <main id="list" class="list"></main>
+
+  <footer class="foot">
+    <p class="foot-name">小黄鸭 AI</p>
+    <p class="foot-bye">See you next time</p>
+  </footer>
+
+  <!-- 获取提示词弹窗 -->
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-left">
+        <div class="sheet-cover" id="sheetCover"></div>
+        <div class="sheet-name">
+          <p class="sheet-date" id="sheetDate"></p>
+          <h3 id="sheetTitle"></h3>
+          <p class="sheet-note" id="sheetNote"></p>
+        </div>
+      </div>
+      <div class="sheet-right" id="sheetPrompts"></div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 先读数据，再运行页面程序 -->
+  <script src="data/prompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
