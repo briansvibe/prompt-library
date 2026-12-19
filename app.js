@@ -14,6 +14,8 @@
   var ICON_TICK = '<svg viewBox="0 0 24 24"><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var ICON_SPARK = '<svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>';
 
+  var ICON_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
   // 每期统一成「几条提示词」的列表：只有 text 的就当成一条
   items.forEach(function (p, i) {
     p._i = i;
@@ -100,7 +102,11 @@
 
     var foot = el("div", "card-foot");
     var chip = el("span", "count-chip");
-    chip.innerHTML = "共 <b>" + p._list.length + "</b> 条提示词";
+    p._drawChip = function () {
+      chip.innerHTML = (isLocked(p) ? ICON_LOCK : "") + "<span>共 <b>" + p._list.length + "</b> 条提示词</span>";
+      chip.title = isLocked(p) ? "需要关键词" : "";
+    };
+    p._drawChip();
     foot.appendChild(chip);
 
     var btn = el("button", "get");
@@ -141,6 +147,14 @@
     document.getElementById("sheetTitle").textContent = p.title || "";
     document.getElementById("sheetNote").textContent = p.note || "";
 
+    if (isLocked(p)) drawLock(p); else drawPrompts(p);
+
+    modal.hidden = false;
+    document.body.classList.add("locked");
+    document.getElementById("sheetClose").focus({ preventScroll: true });
+  }
+
+  function drawPrompts(p) {
     var right = document.getElementById("sheetPrompts");
     right.innerHTML = "";
     right.scrollTop = 0;
@@ -155,10 +169,102 @@
     p._list.forEach(function (q, i) {
       right.appendChild(makeBlock(q, i, p._list.length));
     });
+  }
 
-    modal.hidden = false;
-    document.body.classList.add("locked");
-    document.getElementById("sheetClose").focus({ preventScroll: true });
+  // ---------- 关键词解锁 ----------
+  // 打字时的小差别都算对：大小写、空格、全角字母、外面多打了引号
+  function cleanWord(s) {
+    s = String(s || "");
+    if (s.normalize) s = s.normalize("NFKC");
+    return s.toLowerCase().replace(/[\s「」『』“”‘’"']/g, "");
+  }
+
+  // 解锁过的记在这台手机的浏览器里；有些 App 不让存，那就只在这次打开时有效
+  function isLocked(p) {
+    if (!cleanWord(p.keyword) || p._unlocked) return false;
+    try { return localStorage.getItem("unlock:" + p.id) !== cleanWord(p.keyword); }
+    catch (e) { return true; }
+  }
+
+  function unlock(p) {
+    p._unlocked = true;
+    try { localStorage.setItem("unlock:" + p.id, cleanWord(p.keyword)); } catch (e) {}
+    p._drawChip();
+  }
+
+  function drawLock(p) {
+    var right = document.getElementById("sheetPrompts");
+    right.innerHTML = "";
+    right.scrollTop = 0;
+
+    var head = el("div", "sheet-head");
+    head.appendChild(el("b", null, "提示词"));
+    head.appendChild(el("span", null, "共 " + p._list.length + " 条，免费"));
+    right.appendChild(head);
+
+    // 先给看开头一小段，后面盖住
+    var first = p._list[0];
+    var peek = el("section", "peek");
+    peek.appendChild(el("p", "pblock-title", first.name || "提示词"));
+    peek.appendChild(el("div", "peek-text", (first.text || "").trim().slice(0, 110)));
+    right.appendChild(peek);
+
+    var form = el("form", "unlock");
+    var title = el("p", "unlock-title");
+    title.innerHTML = ICON_LOCK + "<span>填关键词，马上解锁</span>";
+    form.appendChild(title);
+    form.appendChild(el("p", "unlock-hint", "关键词在这期视频的结尾，就是请你留言的那个词。"));
+
+    var row = el("div", "unlock-row");
+    var input = el("input");
+    input.type = "text";
+    input.placeholder = "输入关键词";
+    input.autocomplete = "off";
+    input.setAttribute("autocapitalize", "off");
+    input.setAttribute("aria-label", "关键词");
+    var go = el("button", null, "解锁");
+    go.type = "submit";
+    row.appendChild(input);
+    row.appendChild(go);
+    form.appendChild(row);
+
+    var err = el("p", "unlock-err");
+    err.setAttribute("role", "alert");
+    form.appendChild(err);
+
+    var links = (p.links || []).filter(function (l) { return l && /^https?:\/\//.test(l.url || ""); });
+    if (links.length) {
+      var box = el("div", "unlock-links");
+      links.forEach(function (l) {
+        var a = el("a", null, "去" + (l.name || "") + "看这期视频");
+        a.href = l.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        box.appendChild(a);
+      });
+      form.appendChild(box);
+    } else {
+      form.appendChild(el("p", "unlock-find", "还没看过？到「小黄鸭 AI」的主页，找封面一样的那支视频。"));
+    }
+
+    input.addEventListener("input", function () { err.textContent = ""; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var word = cleanWord(input.value);
+      if (word && word === cleanWord(p.keyword)) {
+        input.blur();
+        unlock(p);
+        drawPrompts(p);
+        toast("解锁成功，下次打开不用再填");
+        return;
+      }
+      err.textContent = word ? "不太对，再看一下视频结尾的那个词" : "先填上关键词";
+      row.classList.remove("shake");
+      void row.offsetWidth; // 让抖动可以重复播放
+      row.classList.add("shake");
+      input.focus();
+    });
+    right.appendChild(form);
   }
 
   function makeBlock(q, i, total) {

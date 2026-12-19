@@ -524,6 +524,99 @@ h1 {
 .copy.done { background: var(--green); border-color: var(--green); color: #fff; }
 .copy.done .tick { stroke-dasharray: 20; stroke-dashoffset: 20; animation: draw .35s ease forwards; }
 
+/* ---------- 关键词解锁 ---------- */
+.count-chip { display: inline-flex; align-items: center; gap: 6px; }
+.count-chip svg, .unlock-title svg {
+  width: 16px; height: 16px;
+  fill: none; stroke: var(--yellow); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.peek-text {
+  margin-top: 10px;
+  padding: 16px 18px 0;
+  max-height: 150px;
+  overflow: hidden;
+  background: var(--black);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #e8e4dd;
+  white-space: pre-wrap;
+  -webkit-mask-image: linear-gradient(#000 25%, transparent);
+  mask-image: linear-gradient(#000 25%, transparent);
+}
+
+.unlock {
+  padding: 22px;
+  background: var(--card-hi);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  animation: up .5s .12s var(--soft) backwards;
+}
+.unlock p { margin: 0; }
+.unlock-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 19px;
+}
+.unlock-title svg { width: 20px; height: 20px; }
+.unlock .unlock-hint { margin-top: 6px; font-size: 14px; color: #d9d2c7; }
+
+.unlock-row { display: flex; gap: 10px; margin-top: 16px; }
+.unlock-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #5a534c;
+  border-radius: 10px;
+  background: var(--black);
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;            /* 小于 16 的话 iPhone 会自动放大页面 */
+}
+.unlock-row input::placeholder { color: var(--muted); }
+.unlock-row input:focus { outline: 2px solid var(--clay); outline-offset: 1px; }
+.unlock-row button {
+  flex: none;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--clay);
+  color: #fff;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.unlock-row button:hover { background: var(--clay-dark); }
+.unlock-row button:active { transform: scale(.96); }
+.unlock-row.shake { animation: shake .35s ease; }
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.unlock .unlock-err { min-height: 22px; margin-top: 8px; font-size: 14px; color: var(--yellow); }
+.unlock .unlock-find { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.unlock-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.unlock-links a {
+  padding: 9px 16px;
+  border: 1px solid var(--clay);
+  border-radius: 999px;
+  color: var(--clay);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .sheet-close {
   position: absolute;
   top: 22px;

@@ -7,6 +7,10 @@
 //   note     可选：标题下面的一句小说明
 //   cover    可选：封面图路径；没有封面就整行删掉
 //   category 可选：分类，先预留，现在不显示
+//   keyword  可选：关键词。写了就要先填对才能看提示词；不写就是直接免费看
+//            （不分大小写，多打空格也算对。只是小门槛，不是真的保密）
+//   links    可选：这期视频的链接，会变成「去看这期视频」按钮，例：
+//            links: [{ name: "抖音", url: "https://..." }, { name: "TikTok", url: "https://..." }]
 //   text     提示词正文，写在两个反引号 ` 之间，可以直接换行
 //
 // 一期视频有好几条提示词时，不写 text，改写 prompts（弹窗里会分开显示，各有一个复制按钮）：
@@ -22,6 +26,8 @@ window.PROMPTS = [
     title: "我用一个 AI 当小主管，管我手里的三个 AI",
     note: "开源免费的 Orca，整段丢给你的 AI，它会一步一步带你装好",
     cover: "images/orca-manager.webp",
+    keyword: "Orca",
+    links: [],
     category: "",
     prompts: [
       {
@@ -70,6 +76,8 @@ window.PROMPTS = [
     title: "7 个提示词，让 AI 挖出你的隐藏技能",
     note: "每天觉得自己在打杂？先填经历表，再一条一条问",
     cover: "images/hidden-skills.webp",
+    keyword: "技能",
+    links: [],
     category: "",
     prompts: [
       {
