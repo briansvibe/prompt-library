@@ -21,6 +21,181 @@
 
 window.PROMPTS = [
   {
+    id: "claude-5-plugins",
+    date: "2026-12-19",
+    title: "Claude 必装 5 个插件",
+    note: "全部免费开源。先看清单挑你需要的，再把安装提示词整段丢给你的 AI",
+    cover: "images/claude-5-plugins.webp",
+    keyword: "插件",
+    links: [],
+    category: "",
+    prompts: [
+      {
+        name: "安装提示词（整段复制）",
+        where: "Claude Code",
+        tip: "不用五个都装。只想装其中几个，就在最后一行改一下",
+        text: `请帮我在 Claude Code 里安装下面这些免费开源工具。我是电脑新手，请一步一步带我做，每一步都先用一句简单的中文说明你要做什么、为什么。
+
+一、要安装的工具（只能用这些官方来源）
+1. Ponytail，让你写代码更精简
+   官方仓库：https://github.com/DietrichGebert/ponytail
+   安装：/plugin marketplace add DietrichGebert/ponytail
+   然后：/plugin install ponytail@ponytail
+2. Unslop，把有 AI 味的页面改得像设计师做的
+   官方仓库：https://github.com/heydamir/unslop
+   安装：claude plugin marketplace add heydamir/unslop
+   然后：claude plugin install unslop@heydamir
+3. Elephant-Goldfish Model，谷歌开源，先写方案、再用新眼光检查
+   官方仓库：https://github.com/google/elephant-goldfish-model
+   安装：claude plugin marketplace add google/elephant-goldfish-model
+   然后：claude plugin install egm@egm
+4. Agent Reach，帮你搜索和阅读小红书、B 站、YouTube、X 等平台
+   官方仓库：https://github.com/Panniantong/Agent-Reach
+   请照官方安装文件做：https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md
+   注意：PyPI 上同名的 agent-reach 不是这个项目，千万不要从那里安装
+5. Claude Code Setup，Anthropic 官方出的，扫一遍项目再推荐适合的配置
+   官方仓库：https://github.com/anthropics/claude-plugins-official
+   安装：/plugin install claude-code-setup@claude-plugins-official
+
+二、开始之前
+- 先检查我的系统、Claude Code 能不能正常用、上面哪些已经装过。装过的不要重复安装。
+- 先打开每个官方仓库的 README，核对安装方法有没有更新。和我写的不一样时，以官方最新说明为准，并告诉我哪里不同。
+- 列一个简单的安装计划给我看，我说「开始」你才动手。
+
+三、安装的时候
+- 一次只装一个，装好并确认能用，再装下一个。
+- 有些命令（以 /plugin 开头的）要我自己输入时，请把命令单独列出来，告诉我贴在哪里。
+- 某一个装不上，就告诉我原因和解决办法，不要用来路不明的替代品。
+
+四、遇到这些情况要先停下来问我
+- 要付费、登录账号、授权，或者需要管理员权限。
+- 要安装额外的软件，或者要修改系统设置。
+- Agent Reach 需要登录某个平台时，先告诉我是哪个平台。我会考虑用小号，不用主账号。
+- 不要读取、索要或显示我的密码、.env 文件、token 和 API key。
+
+五、全部装好之后
+- 用一个表格告诉我：哪几个装好了、怎么叫出来用、我可以先试哪一句话。
+- 提醒我需不需要重新打开 Claude Code。
+
+我这次要装的是：1、2、3、4、5（不需要的我会删掉）`
+      },
+      {
+        name: "五个神器清单",
+        tip: "先看这里，挑你真正用得到的",
+        text: `1. Ponytail
+适合：常叫 AI 写代码、做小工具的人
+作用：让 AI 像话少的资深前辈，能用十行解决就不写三百行
+作者自己的测试：代码大约少 53%，费用大约少 26%
+https://github.com/DietrichGebert/ponytail
+
+2. Unslop
+适合：用 AI 做网页、做界面的人
+作用：先列出页面哪里有 AI 味，再动手翻新
+https://github.com/heydamir/unslop
+
+3. Elephant-Goldfish Model（谷歌开源）
+适合：要做比较大的项目，怕 AI 一开始就跑偏的人
+作用：大象记住项目写方案，金鱼用新眼光挑毛病，你点头才动工
+https://github.com/google/elephant-goldfish-model
+
+4. Agent Reach
+适合：常常要找资料、看各平台内容的人
+作用：帮 AI 搜索和阅读小红书、B 站、YouTube、X 等平台，只看不发
+提醒：部分平台要登录，建议用小号
+https://github.com/Panniantong/Agent-Reach
+
+5. Claude Code Setup（Anthropic 官方）
+适合：刚开始用 Claude Code，不知道怎么配的新手
+作用：扫一遍你的项目，每类推荐一两个适合的，只提建议，不改文件
+https://github.com/anthropics/claude-plugins-official
+
+不知道先装哪个？
+新手先装第 5 个，常写代码加第 1 个，常做网页加第 2 个。`
+      }
+    ]
+  },
+
+  {
+    id: "gemini-helium",
+    date: "2026-12-19",
+    title: "Gemini Helium 普通人上手笔记",
+    note: "在哪里打开、适合做什么、怎么少花钱，再加几条可以直接用的提示词",
+    cover: "images/gemini-helium.webp",
+    keyword: "Helium",
+    links: [],
+    category: "",
+    prompts: [
+      {
+        name: "上手笔记（先看这个）",
+        text: `在哪里打开
+- 最简单：打开 Gemini App 或 https://gemini.google.com ，登录谷歌账号。免费用户选「自动」模式，系统觉得合适时就会用到 Helium。
+- 想自己试不同设置：https://aistudio.google.com
+- 会写程序的：用 Gemini API。
+
+适合做什么
+- 读很长的资料：合同、报告、课本、会议记录，一次能读约一百万 token（token 是 AI 读字的小单位）。
+- 看影片找重点：比赛、课程、讲座。
+- 比较几个选择：保险、手机、配套、学校。
+- 做简报：把 PDF 或笔记整理成幻灯片的内容。
+- 写代码、改网页：官方说写代码时最快可以快一倍。
+
+怎么少花钱
+- 平时先用免费的自动模式，够用就不用升级。
+- 一次把要求讲清楚：给谁看、要多长、要什么格式，少来回改几次。
+- 资料一次给齐，不要一段一段贴。
+- 用 API 的人：先用默认档，真的不够才往上调。
+
+要记得
+- 价钱、日期、医疗和法律这类关键内容，自己回到原文再看一眼。
+- 身份证、银行资料、客户隐私不要上传。
+
+官方介绍：https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/`
+      },
+      {
+        name: "1. 长资料一次看懂",
+        where: "Gemini App，先把文件上传",
+        text: `请看完我上传的资料，用简单的中文告诉我：
+1. 这份资料在讲什么，用三句话说完。
+2. 我一定要知道的 5 个重点，每个重点写明在第几页。
+3. 跟钱、日期、责任有关的内容，单独列出来。
+4. 哪些地方写得不清楚，我应该去问谁、怎么问。
+资料里没有写的就说「没有写」，不要自己猜。`
+      },
+      {
+        name: "2. 帮我比较几个选择",
+        tip: "把 [ ] 里的内容换成你自己的",
+        text: `我想在这几个里面选一个：[例如：A、B、C 三家的宠物保险]。
+我的情况是：[例如：一只 3 岁的猫，预算每个月 RM50 以内，最担心住院费]。
+请用表格比较价钱、包含什么、不包含什么、有什么限制，并附上每一项资料的来源链接。
+最后直接告诉我你会选哪一个、为什么，再提醒我签之前要亲自确认哪三件事。
+找不到的资料请写「查不到」，不要自己补。`
+      },
+      {
+        name: "3. 把 PDF 变成幻灯片",
+        where: "Gemini App，先把 PDF 上传",
+        tip: "把 [ ] 里的内容换成你自己的",
+        text: `请把我上传的 PDF 整理成一份 [8] 页、可以编辑的幻灯片，给 [老板 / 同学 / 客户] 看。
+要求：
+1. 每页一个重点，标题一句话讲完，内容不超过三点。
+2. 数字和名字要跟原文一模一样，并写明来自 PDF 第几页。
+3. 告诉我每一页适合放什么图。
+4. 先给我看大纲，我说可以，你才开始做。
+如果你这里不能直接生成幻灯片，就给我一份可以直接贴进 Google Slides 的内容。`
+      },
+      {
+        name: "4. 看影片抓重点",
+        where: "Gemini App，上传影片或贴 YouTube 链接",
+        text: `请看完这支影片，帮我整理：
+1. 一句话说明它在讲什么。
+2. 按时间列出重点，格式是「几分几秒：讲了什么」。
+3. 我看完可以马上做的三件事。
+4. 影片里有哪些说法需要再查证。
+听不清楚或看不到的地方请直接说明，不要猜。`
+      }
+    ]
+  },
+
+  {
     id: "orca-manager",
     date: "2026-12-18",
     title: "我用一个 AI 当小主管，管我手里的三个 AI",
