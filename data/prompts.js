@@ -6,7 +6,7 @@
 //   title    标题
 //   note     可选：标题下面的一句小说明
 //   cover    可选：封面图路径；没有封面就整行删掉
-//   category 可选：分类，先预留，现在不显示
+//   category 分类，只能写这三个之一：装工具 / 学 AI / 工作生活（不写就只在「全部」里出现）
 //   keyword  可选：关键词。写了就要先填对才能看提示词；不写就是直接免费看
 //            （不分大小写，多打空格也算对。只是小门槛，不是真的保密）
 //   links    可选：这期视频的链接，会变成「去看这期视频」按钮，例：
@@ -28,7 +28,7 @@ window.PROMPTS = [
     cover: "images/claude-5-plugins.webp",
     keyword: "插件",
     links: [],
-    category: "",
+    category: "装工具",
     prompts: [
       {
         name: "安装提示词（整段复制）",
@@ -123,7 +123,7 @@ https://github.com/anthropics/claude-plugins-official
     cover: "images/gemini-helium.webp",
     keyword: "Helium",
     links: [],
-    category: "",
+    category: "学 AI",
     prompts: [
       {
         name: "上手笔记（先看这个）",
@@ -203,7 +203,7 @@ https://github.com/anthropics/claude-plugins-official
     cover: "images/orca-manager.webp",
     keyword: "Orca",
     links: [],
-    category: "",
+    category: "装工具",
     prompts: [
       {
         name: "Orca 安装提示词",
@@ -253,7 +253,7 @@ https://github.com/anthropics/claude-plugins-official
     cover: "images/hidden-skills.webp",
     keyword: "技能",
     links: [],
-    category: "",
+    category: "工作生活",
     prompts: [
       {
         name: "第 0 步：经历填空表（先发这个）",
@@ -342,7 +342,7 @@ https://github.com/anthropics/claude-plugins-official
     title: "星海圣诞树：送给重要的人的互动贺卡",
     note: "准备好照片和想说的话，丢给会写代码的 AI 就能做出来",
     cover: "images/xmas-star-tree.webp",
-    category: "节日互动",
+    category: "工作生活",
     prompts: [
       {
         name: "完整提示词",
@@ -414,7 +414,7 @@ https://github.com/anthropics/claude-plugins-official
     title: "AI 聊久了变迷糊？装上 auto-handoff 插件",
     note: "对话快满时提醒你，一句「交接」就能换新窗口接着聊",
     cover: "images/auto-handoff.webp",
-    category: "",
+    category: "装工具",
     text: `请帮我安装一个叫 auto-handoff 的开源插件（AI 对话快满提醒 + 一键交接）。每一步都先用中文告诉我你要做什么，需要我决定的地方先问我，不要跳步。
 
 1. 先检查环境
@@ -451,7 +451,7 @@ https://github.com/anthropics/claude-plugins-official
     title: "新手先装这 5 个免费 Claude 技能",
     note: "去 AI 味、拷问我、原始人模式、文档技能、自己造技能",
     cover: "images/claude-skills.webp",
-    category: "",
+    category: "装工具",
     text: `请帮我给 Claude Code 安装 5 个免费技能（Skills）。每一步都先用中文告诉我你要做什么，需要我决定的地方先问我，不要跳步。
 
 1. 先检查环境
@@ -485,7 +485,7 @@ https://github.com/anthropics/claude-plugins-official
     title: "用 NotebookLM 备考线下笔试",
     note: "4 个用法：考点清单、思维导图、播客、刷题和记忆卡片",
     cover: "images/notebooklm-exam.webp",
-    category: "",
+    category: "学 AI",
     prompts: [
       {
         name: "1. 防漏考点清单",

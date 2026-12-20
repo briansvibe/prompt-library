@@ -2,68 +2,97 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>提示词库 · 小黄鸭 AI</title>
+  <link rel="icon" href="assets/avatar.webp">
   <link rel="stylesheet" href="fonts/serif/900.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 背景点缀：跟着鼠标走的暖光 + 几颗闪烁小星 -->
-  <div class="glow" id="glow" aria-hidden="true"></div>
-  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <!-- 玻璃导航的边缘折射（app.js 会把滤镜放进来）-->
+  <svg class="defs" aria-hidden="true"><g id="lenses"></g></svg>
 
   <!-- 在抖音 / TikTok / Instagram 里打开时才会出现 -->
   <div class="inapp" id="inapp" hidden>
     <p>复制没反应？点右上角 <b>···</b> 选<b>「在浏览器打开」</b></p>
     <button type="button" id="inappClose" aria-label="关闭提示">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 
-  <header class="top">
-    <img class="avatar" src="assets/avatar.webp" alt="小黄鸭 AI 头像" width="96" height="96">
-    <div class="top-text">
-      <p class="kicker"><span>小黄鸭 AI</span><i></i><em>Prompt Library</em></p>
-      <h1>复制下来，<span class="accent">丢给 AI<svg class="swoosh" viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M3 10 C 50 2, 120 2, 197 8"/></svg></span> 就能用</h1>
-      <p class="sub">视频里提到的提示词都在这里，全部免费。带小锁的，填上视频结尾的关键词就能打开。</p>
+  <header class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="who">小黄鸭 AI · 提示词库</p>
+        <h1><span>复制下来，</span><span><b>丢给 AI</b> 就能用</span></h1>
+        <p class="sub">视频里提到的提示词都在这里，全部免费。带小锁的，填上视频结尾的关键词就能打开。</p>
+        <form class="find" id="heroFind">
+          <input class="field" aria-label="关键词" placeholder="视频结尾的关键词" autocomplete="off" autocapitalize="off">
+          <button class="btn" type="submit">打开</button>
+        </form>
+        <p class="msg" role="alert" id="heroMsg"></p>
+      </div>
+      <div class="duck"><img src="assets/duck-note.webp" alt="小黄鸭 AI 拿着笔记本讲解"></div>
     </div>
+    <svg class="ground" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5C130 2 250 8 400 5S690 3 800 6S950 4 998 5"/></svg>
   </header>
 
-  <div class="section-head">
-    <span class="section-name">全部提示词</span>
-    <span class="section-line"></span>
-    <span class="section-count" id="count"></span>
-  </div>
+  <main class="wrap list" id="list"></main>
 
-  <main id="list" class="list"></main>
+  <!-- 结尾：上面标题；左边写留言，右边是提示便签（有真留言后变成建议墙） -->
+  <section class="wrap talk" aria-labelledby="talkTitle">
+    <div class="talk-head">
+      <h2 id="talkTitle"><span>关于 AI，</span><span>你最想了解什么？</span></h2>
+      <p class="say-sub">写下来告诉我，说不定下一期就做你的。</p>
+    </div>
+    <div class="say">
+      <div class="listen" aria-hidden="true"><img src="assets/duck-ask.webp" alt="" loading="lazy"></div>
+      <form class="paper" id="sayForm">
+        <label for="sayText">想了解的事</label>
+        <textarea class="field" id="sayText" maxlength="80" rows="3" placeholder="例如：怎么用 AI 整理上课笔记"></textarea>
+        <label for="sayName">怎么称呼你（可以不填）</label>
+        <input class="field" id="sayName" maxlength="12" autocomplete="off" placeholder="写个昵称就好">
+        <button class="btn" type="submit" id="sayBtn"></button>
+        <p class="say-hint" id="sayHint"></p>
+        <p class="msg" role="status" id="sayMsg"></p>
+      </form>
+    </div>
+    <div class="wall">
+      <div class="wall-head"><h2 id="wallTitle"></h2><span id="wallCount"></span></div>
+      <div class="notes" id="notes"></div>
+      <button class="more" id="wallMore" type="button" hidden></button>
+    </div>
+  </section>
 
-  <footer class="foot">
-    <p class="foot-name">小黄鸭 AI</p>
-    <p class="foot-bye">See you next time</p>
-  </footer>
+  <!-- 玻璃导航：分类 + 填关键词 -->
+  <nav class="bar" id="bar" aria-label="分类和关键词">
+    <div class="glass tabs" id="tabs"><span class="pill" id="pill"></span></div>
+    <form class="glass ask" id="ask">
+      <button type="button" class="key" id="key" aria-label="填关键词" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.3"/><path d="M11.2 12.4 19.5 4M16 7.6l2.8 2.8"/></svg>
+      </button>
+      <input aria-label="关键词" placeholder="填关键词" autocomplete="off" autocapitalize="off">
+      <button class="go" type="submit">打开</button>
+    </form>
+  </nav>
 
   <!-- 获取提示词弹窗 -->
   <div class="modal" id="modal" hidden>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-      <div class="sheet-left">
-        <div class="sheet-cover" id="sheetCover"></div>
-        <div class="sheet-name">
-          <p class="sheet-date" id="sheetDate"></p>
-          <h3 id="sheetTitle"></h3>
-          <p class="sheet-note" id="sheetNote"></p>
-        </div>
+    <div class="win" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="head">
+        <i></i><i></i><i></i><span>提示词</span>
+        <button class="x" id="sheetClose" type="button" aria-label="关闭">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
       </div>
-      <div class="sheet-right" id="sheetPrompts"></div>
-      <button class="sheet-close" id="sheetClose" type="button" aria-label="关闭">
-        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+      <div class="left" id="sheetLeft"></div>
+      <div class="right" id="sheetRight"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <!-- 先读数据，再运行页面程序 -->
   <script src="data/prompts.js"></script>
+  <script src="data/wall.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
